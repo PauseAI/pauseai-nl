@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schrijf de Tweede Kamer · PauseAI Nederland</title>
+  <!-- DRAFT: every Dutch word on this page, and in assets/copy.js, is a draft for PauseAI Nederland to check. -->
+  <meta name="description" content="Vraag een Kamerlid om een internationale pauze op de gevaarlijkste AI.">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/letter-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Naar de inhoud</a>
+  <header><a href="/">PauseAI Nederland</a></header>
+  <main id="main">
+    <h1>Vraag de Tweede Kamer om een pauze op de gevaarlijkste AI</h1>
+    <p class="lede">De krachtigste AI-systemen worden gebouwd zonder dat iemand weet hoe ze veilig te houden. Schrijf een Kamerlid en vraag om een internationale pauze, tot het veilig kan.</p>
+    <noscript><p class="card">Deze pagina heeft JavaScript nodig.</p></noscript>
+
+    <section aria-labelledby="details-title">
+      <h2 id="details-title">1. Jouw gegevens</h2>
+      <p class="muted">Je naam en woonplaats komen onder je brief. Deze site bewaart en verstuurt niets: je e-mail gaat vanuit je eigen e-mailprogramma.</p>
+      <label for="name">Je naam</label>
+      <input id="name" autocomplete="name">
+      <label for="place">Je woonplaats</label>
+      <input id="place" autocomplete="address-level2">
+    </section>
+
+    <section aria-labelledby="recipient-title">
+      <h2 id="recipient-title">2. Aan wie schrijf je?</h2>
+      <div class="choice" role="radiogroup" aria-labelledby="recipient-title">
+        <button type="button" role="radio" aria-checked="true" data-mode="one">Eén Kamerlid</button>
+        <button type="button" role="radio" aria-checked="false" data-mode="committee">Schrijf de hele commissie</button>
+      </div>
+      <div class="card" id="one">
+        <p class="kind">Je brief gaat naar</p>
+        <h3 id="member-name"></h3>
+        <p class="muted" id="member-party"></p>
+        <p class="muted" id="member-why">We kiezen willekeurig een lid van de vaste commissie voor Digitale Zaken, zodat de brieven over de commissie verdeeld worden.</p>
+        <button type="button" class="button ghost" id="change" aria-expanded="false" aria-controls="chooser">Iemand anders kiezen</button>
+        <div id="chooser" hidden>
+          <label for="party">Partij</label>
+          <select id="party"></select>
+          <label for="member">Kamerlid</label>
+          <select id="member"></select>
+        </div>
+      </div>
+      <div class="card" id="committee" hidden>
+        <p id="committee-count"></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="letter-title">
+      <h2 id="letter-title">3. Je brief</h2>
+      <label for="subject">Onderwerp</label>
+      <input id="subject">
+      <label for="body">Je brief</label>
+      <p class="fixed" id="greeting"></p>
+      <textarea id="body" aria-describedby="body-hint"></textarea>
+      <p class="muted" id="body-hint">Pas de brief gerust aan. Een paar zinnen in je eigen woorden maken het meeste indruk.</p>
+      <p class="fixed" id="sign-off"></p>
+    </section>
+
+    <section aria-labelledby="send-title">
+      <h2 id="send-title">4. Versturen</h2>
+      <dl class="envelope">
+        <dt>Aan</dt><dd id="to"></dd>
+        <dt>Cc</dt><dd id="cc"></dd>
+        <dt>Onderwerp</dt><dd id="subject-shown"></dd>
+      </dl>
+      <p class="notice" id="copied">PauseAI Nederland krijgt een kopie van je e-mail (in de Cc), zodat we zien hoeveel brieven er verstuurd zijn. Krijg je een antwoord dat niet ook naar ons ging? Stuur het dan door naar <a id="copied-address"></a>.</p>
+      <p class="error" id="missing" role="status"></p>
+      <a class="button big" id="open">Open in je e-mailprogramma</a>
+      <div id="long" hidden>
+        <p class="muted">Deze e-mail is lang, en sommige e-mailprogramma's knippen hem af. Controleer hem voordat je hem verstuurt, of kopieer de adressen en de tekst naar een nieuwe e-mail.</p>
+        <div class="buttons">
+          <button type="button" class="button ghost" id="copy-addresses">Kopieer adressen</button>
+          <button type="button" class="button ghost" id="copy-text">Kopieer tekst</button>
+        </div>
+        <p class="muted" id="copy-done" role="status"></p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    De adressen van de Kamerleden komen uit de open data van de Tweede Kamer, via Zolm.
+  </footer>
+</body>
+</html>
