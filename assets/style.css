@@ -1,95 +1,333 @@
-/* PauseAI Nederland: one column, phone first, no outside fonts. */
+/* PauseAI Nederland: phone first, in PauseAI's brand (pauseai.info): its orange, Saira Condensed headings,
+   Roboto Slab text. The fonts are served from this site (assets/fonts, with their licences), so the CSP
+   stays 'self' only. */
+
+@font-face {
+  font-family: "Saira Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/saira-condensed-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto Slab";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/roboto-slab-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto Slab";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/roboto-slab-latin-700-normal.woff2") format("woff2");
+}
+
 :root {
-  --orange: #e8742a;
-  --orange-dark: #b85516;
-  --text: #1c1917;
-  --muted: #57534e;
-  --line: #e7d8c9;
-  --bg: #fdf8f3;
-  --card: #ffffff;
-  --radius: 12px;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color: var(--text);
-  background: var(--bg);
-  line-height: 1.55;
+  color-scheme: light;
+  --brand: #f68b1e;
+  --brand-band: #ff9416;
+  /* Orange text and links on white: --brand itself is too light to read (2.4:1). */
+  --brand-ink: #a04b00;
+  --brand-tint: #fff3e6;
+  --text: #000;
+  --text-2: #404040;
+  --line: #e2dbd1;
+  --field: #8a8178;
+  --bg: #fff;
+  --bg-warm: #f7f3ee;
+  --dark: #1a1a1a;
+  --error: #b42318;
+  --radius: 8px;
+  --shadow: 0 5px 20px rgb(0 0 0 / 0.1);
+  --font-body: "Roboto Slab", Georgia, serif;
+  --font-heading: "Saira Condensed", "Arial Narrow", Impact, sans-serif;
+  --width: 40rem;
 }
 
 * { box-sizing: border-box; }
 
-body { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+main { flex: 1; }
 
 .skip { position: absolute; left: -999px; }
-.skip:focus { left: 16px; top: 16px; background: var(--card); padding: 8px 12px; z-index: 1; }
+.skip:focus { left: 16px; top: 16px; background: var(--bg); padding: 8px 12px; z-index: 2; }
 
-header, main, footer { max-width: 42rem; margin: 0 auto; padding: 0 16px; }
+.wrap, .bar, .letter-page { width: min(var(--width), 100% - 2.5rem); margin-inline: auto; }
 
-header { padding-top: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-header a { color: var(--text); font-weight: 700; text-decoration: none; }
+/* ---------- Header: the orange band from pauseai.info, with its logo ---------- */
+.band { background: var(--brand-band); }
+.bar { padding-block: 14px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; }
+.brand:hover { color: var(--text); }
+.logo { display: block; width: 150px; height: auto; }
+.logo-mark { fill: #fff; }
+.logo-word { fill: #000; }
+.brand-country {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding-top: 2px;
+}
 
-h1 { font-size: clamp(2rem, 7vw, 3rem); line-height: 1.1; margin: 40px 0 16px; letter-spacing: -0.02em; }
-h2 { font-size: 1.35rem; margin: 40px 0 12px; }
-h3 { margin: 0 0 4px; font-size: 1.2rem; }
+/* ---------- Type ---------- */
+h1, h2, h3 { font-family: var(--font-heading); font-weight: 700; line-height: 1.05; }
+h1 { font-size: clamp(2.25rem, 10vw, 3.5rem); margin: 0 0 16px; letter-spacing: 0.005em; }
+h1 em { font-style: normal; color: var(--brand); }
+h2 { font-size: 1.6rem; margin: 0 0 12px; }
+h3 { font-size: 1.75rem; margin: 0 0 4px; }
 p { margin: 0 0 12px; }
-.lede { font-size: 1.15rem; color: var(--muted); }
-.muted { color: var(--muted); }
+.lede { font-size: 1.125rem; }
+.muted { color: var(--text-2); font-size: 0.95rem; }
 
-a { color: var(--orange-dark); }
+a { color: var(--brand-ink); }
+a:hover { color: var(--text); }
+::selection { background: var(--brand); color: #000; }
 
+:focus-visible { outline: 3px solid var(--dark); outline-offset: 2px; }
+
+/* ---------- Buttons: pauseai.info's uppercase condensed buttons ---------- */
 .button {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
   padding: 12px 20px;
-  border: 1px solid var(--orange);
-  border-radius: 10px;
-  background: var(--orange);
-  color: #fff;
-  font: inherit;
-  font-weight: 650;
+  border: 2px solid var(--brand);
+  border-radius: 4px;
+  background: var(--brand);
+  /* Black, not pauseai.info's white: white on this orange is 2.4:1, too faint to read outdoors on a phone. */
+  color: #000;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-decoration: none;
+  line-height: 1.1;
   cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, scale 0.1s;
 }
-.button.big { font-size: 1.15rem; padding: 16px 24px; width: 100%; text-align: center; }
-.button.ghost { background: var(--card); color: var(--orange-dark); }
-.button[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.button:hover { background: var(--brand-band); border-color: var(--brand-band); color: #000; }
+.button:active { scale: 0.98; }
+.button.big { width: 100%; min-height: 60px; padding: 16px 24px; font-size: 1.35rem; text-align: center; }
+.button.ghost { background: transparent; border-color: var(--text); color: var(--text); }
+.button.ghost:hover { background: var(--text); color: #fff; }
+.button[aria-disabled="true"] {
+  background: #d9d4cd;
+  border-color: #d9d4cd;
+  color: #5c5651;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.button .icon { flex: none; }
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.buttons .button { flex: 1 1 12rem; }
 
-.links { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 8px; }
+/* ---------- Home ---------- */
+.hero { background: var(--dark); color: #fff; padding-block: 48px 40px; }
+.hero h1 { color: #fff; font-size: clamp(2.75rem, 14vw, 5rem); }
+.hero .lede { font-size: clamp(1.15rem, 4.5vw, 1.4rem); line-height: 1.45; margin: 0; max-width: 34rem; }
 
-label { display: block; font-weight: 600; margin: 16px 0 6px; }
-input, select, textarea {
-  width: 100%;
-  padding: 10px 12px;
+.cta { background: var(--bg-warm); padding-block: 28px 32px; border-bottom: 1px solid var(--line); }
+.cta p { font-size: 1.1rem; margin-bottom: 20px; }
+
+.links { list-style: none; padding: 0; margin: 32px 0 48px; display: grid; gap: 12px; }
+.links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  padding: 14px 18px;
+  border: 2px solid var(--text);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.3rem;
+  line-height: 1.15;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+.links a::after { content: "→"; font-family: var(--font-body); font-size: 1.3rem; color: var(--brand-ink); }
+.links a:hover { background: var(--text); color: #fff; }
+.links a:hover::after { color: var(--brand); }
+
+/* ---------- Letter page ---------- */
+.letter-page { padding-block: 32px 16px; }
+.intro { margin-bottom: 24px; }
+.intro h1 { font-size: clamp(2rem, 8.5vw, 3rem); }
+
+/* Each of the four steps is a card with an orange edge, so the page reads as 1, 2, 3, 4. */
+.step {
+  background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--card);
+  border-top: 5px solid var(--brand);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 18px 24px;
+  margin: 0 0 24px;
+}
+
+label { display: block; font-weight: 700; margin: 18px 0 6px; }
+input, select, textarea {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 2px solid var(--field);
+  border-radius: 6px;
+  background: var(--bg);
   font: inherit;
+  font-size: 1.0625rem; /* 16px or more, so phones don't zoom in on focus */
   color: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
-textarea { min-height: 18rem; resize: vertical; }
-input:focus, select:focus, textarea:focus, .button:focus-visible { outline: 3px solid rgb(232 116 42 / 0.4); outline-offset: 1px; }
-.error { color: #b42318; margin: 6px 0 0; }
+input:hover, select:hover, textarea:hover { border-color: var(--text-2); }
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--brand-ink);
+  box-shadow: 0 0 0 4px rgb(246 139 30 / 0.35);
+}
+select {
+  appearance: none;
+  padding-right: 44px;
+  background: var(--bg) url("/assets/chevron.svg") no-repeat right 14px center / 16px;
+}
+textarea { min-height: 22rem; resize: vertical; line-height: 1.55; }
 
-.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; margin: 12px 0; }
-.card .kind { font-size: 0.9rem; font-weight: 600; margin: 0 0 4px; }
-
-.choice { display: flex; gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+/* Step 2: the two choices as big cards, the chosen one orange with a filled dot. */
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 16px; }
 .choice button {
-  flex: 1;
-  padding: 10px 12px;
-  border: 0;
-  background: var(--card);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 96px;
+  padding: 14px;
+  border: 2px solid var(--field);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
   font: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: left;
   cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
 }
-.choice button[aria-checked="true"] { background: var(--orange); color: #fff; font-weight: 650; }
+.choice button::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--field);
+  border-radius: 50%;
+  background: var(--bg);
+  flex: none;
+}
+.choice button:hover { border-color: var(--text-2); }
+.choice button[aria-checked="true"] {
+  border-color: var(--brand);
+  background: var(--brand-tint);
+  box-shadow: 0 0 0 1px var(--brand);
+}
+.choice button[aria-checked="true"]::before {
+  border-color: var(--brand);
+  background: var(--brand);
+  box-shadow: inset 0 0 0 4px var(--bg);
+}
 
-.fixed { white-space: pre-line; margin: 12px 0; }
+.card { background: var(--bg-warm); border-radius: var(--radius); padding: 16px 18px; margin: 0; }
+.card .kind {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-ink);
+  margin: 0 0 6px;
+}
+.card .muted { margin-bottom: 8px; }
+.card .button.ghost { margin-top: 8px; }
+#committee p { margin: 0; font-weight: 700; }
 
-.envelope { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0 0 12px; }
-.envelope dt { font-weight: 600; }
+/* Step 3: the letter on a sheet of paper; the greeting and sign-off are fixed, the body is editable. */
+.paper {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.06);
+  padding: 16px 14px;
+  margin-top: 8px;
+}
+.fixed { white-space: pre-line; margin: 0 0 10px; }
+.paper .fixed:last-child { margin: 12px 0 0; }
+
+/* Step 4 */
+.envelope {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  margin: 0 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  font-size: 0.95rem;
+}
+.envelope dt, .envelope dd { padding: 10px 12px; border-top: 1px solid var(--line); }
+.envelope dt:first-of-type, .envelope dd:first-of-type { border-top: 0; }
+.envelope dt { font-weight: 700; background: var(--bg-warm); }
 .envelope dd { margin: 0; overflow-wrap: anywhere; }
 
-.notice { border-left: 4px solid var(--orange); padding: 4px 0 4px 12px; }
+.notice {
+  background: var(--brand-tint);
+  border-left: 4px solid var(--brand);
+  border-radius: 0 6px 6px 0;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+}
+.error { color: var(--error); font-weight: 700; margin: 4px 0 12px; }
+.error:empty { margin: 0; }
+#long { margin-top: 20px; }
 
-footer { margin-top: 64px; padding-top: 16px; padding-bottom: 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+/* ---------- Footer ---------- */
+footer { background: var(--dark); color: #d6d3d1; font-size: 0.9rem; padding-block: 24px 32px; margin-top: 24px; }
+
+/* ---------- Wider screens ---------- */
+@media (min-width: 40rem) {
+  body { font-size: 1.125rem; }
+  .logo { width: 180px; }
+  .brand-country { font-size: 1.7rem; }
+  .bar { padding-block: 18px; }
+  .hero { padding-block: 80px 64px; }
+  .cta { padding-block: 36px 40px; }
+  .button.big { width: auto; min-width: 22rem; }
+  .step { padding: 28px 32px 32px; }
+  .step .button.big { width: 100%; }
+  .paper { padding: 24px 28px; }
+  .letter-page { padding-top: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
 
 [hidden] { display: none !important; }
