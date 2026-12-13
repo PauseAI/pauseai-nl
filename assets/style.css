@@ -143,7 +143,21 @@ a:hover { color: var(--text); }
 .buttons .button { flex: 1 1 12rem; }
 
 /* ---------- Home ---------- */
-.hero { background: var(--dark); color: #fff; padding-block: 48px 40px; }
+.hero { position: relative; background: var(--dark); color: #fff; padding-block: 48px 40px; }
+/* A protest photo behind the hero: put it at assets/hero.jpg and add "has-photo" to the hero's class in
+   index.html. Without the class the hero stays plain dark, and no request is made for a missing photo.
+   The scrim keeps the white text readable whatever the photo. */
+.hero.has-photo {
+  display: flex;
+  align-items: flex-end;
+  min-height: min(70vh, 34rem);
+  padding-top: 120px;
+  background:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.15) 0%, rgb(0 0 0 / 0.45) 45%, rgb(0 0 0 / 0.8) 100%),
+    url("/assets/hero.jpg") center 35% / cover no-repeat,
+    var(--dark);
+}
+.hero.has-photo .wrap { text-shadow: 0 2px 12px rgb(0 0 0 / 0.5); }
 .hero h1 { color: #fff; font-size: clamp(2.75rem, 14vw, 5rem); }
 .hero .lede { font-size: clamp(1.15rem, 4.5vw, 1.4rem); line-height: 1.45; margin: 0; max-width: 34rem; }
 
