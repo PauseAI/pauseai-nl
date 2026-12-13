@@ -2,8 +2,7 @@
 export const config = {
   siteName: "PauseAI Nederland",
   // Every letter's email copies this address in, so PauseAI Nederland sees what was sent.
-  // PLACEHOLDER: replace with the confirmed address before launch.
-  copyTo: "brieven-nl@pauseai.info",
+  copyTo: "nl_org_committee@pauseai.info",
   luma: "https://luma.com/calendar/cal-0dMbO8NmMCgRASa",
   instagram: "https://www.instagram.com/pauseainederland/",
   global: "https://pauseai.info",
