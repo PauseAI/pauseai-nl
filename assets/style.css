@@ -221,7 +221,9 @@ input, select, textarea {
 }
 input:hover, select:hover, textarea:hover { border-color: var(--text-2); }
 input:focus, select:focus, textarea:focus {
-  outline: none;
+  /* Transparent, not none: forced-colors modes drop the box-shadow but still draw this outline. */
+  outline: 2px solid transparent;
+  outline-offset: 2px;
   border-color: var(--brand-ink);
   box-shadow: 0 0 0 4px rgb(246 139 30 / 0.35);
 }
