@@ -14,10 +14,10 @@ test("trimEvents keeps name, start, end, city and a full Luma URL, soonest first
         end_at: "2027-01-10T15:00:00.000Z",
         url: "abc123",
         location_type: "offline",
-        geo_address_info: { city: "Den Haag", full_address: "Plein, Den Haag" },
+        geo_address_info: { city: "The Hague", localized: { nl: { city: "Den Haag" } }, full_address: "Plein, The Hague" },
         hosts: [{ name: "someone" }],
       }),
-      entry({ name: "Online kennismaking", start_at: "2026-12-20T19:00:00.000Z", url: "https://luma.com/xyz", location_type: "online" }),
+      entry({ name: "Online kennismaking", start_at: "2026-12-20T19:00:00.000Z", url: "https://luma.com/xyz", location_type: "meet", geo_address_info: null }),
     ],
   };
   assert.deepEqual(trimEvents(answer, { now }), [
@@ -40,6 +40,7 @@ test("trimEvents leaves out past and broken events, and keeps at most `limit`", 
   const trimmed = trimEvents(answer, { now, limit: 5 });
   assert.deepEqual(trimmed.map((event) => event.name), ["E1", "E2", "E3", "E4", "E5"]);
   assert.equal(trimmed[0].city, null);
+  assert.equal(trimEvents({ entries: [entry({ name: "A", start_at: "2027-01-01T10:00:00Z", location_type: "offline", geo_address_info: { city: "Utrecht" } })] }, { now })[0].city, "Utrecht");
 });
 
 test("trimEvents copes with an answer that isn't Luma's", () => {

@@ -25,12 +25,16 @@ export function trimEvents(answer, { limit = 5, now = new Date() } = {}) {
     }));
 }
 
-/** Where an event is: its city, or "Online", or nothing. */
+/**
+ * Where an event is: its city, by its Dutch name where Luma has one ("Den Haag", not "The Hague"), or "Online"
+ * for an event with no address that isn't in person (Luma's location_type is then "meet", "zoom", "online"...),
+ * or nothing.
+ */
 function place(event) {
   const address = event.geo_address_info;
-  if (address?.city) return address.city;
-  if (address?.city_state) return address.city_state;
-  if (event.location_type === "online" || event.location_type === "zoom") return "Online";
+  const city = address?.localized?.nl?.city || address?.city;
+  if (city) return city;
+  if (event.location_type && event.location_type !== "offline") return "Online";
   return null;
 }
 
