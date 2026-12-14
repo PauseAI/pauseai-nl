@@ -42,10 +42,13 @@
         <a class="button big" href="/brief/">Schrijf de Tweede Kamer</a>
       </div>
     </section>
-    <!-- Luma's embed of the calendar's upcoming events; its address is in assets/config.js. -->
-    <section class="events" id="events" hidden>
+    <!-- The next events on the Luma calendar, from /api/events (netlify/functions/events.mjs). Hidden
+         until they load; if they don't, the link to Luma below is still there. -->
+    <section class="events" id="events" aria-labelledby="events-title" hidden>
       <div class="wrap">
-        <iframe title="Luma: PauseAI Nederland" loading="lazy" allowfullscreen></iframe>
+        <h2 id="events-title">Onze acties en bijeenkomsten</h2>
+        <ul class="event-list" id="event-list"></ul>
+        <p class="muted" id="no-events" hidden>Geen geplande acties</p>
       </div>
     </section>
     <div class="wrap">
