@@ -1,5 +1,4 @@
 import { config } from "./config.js";
-import { when } from "./events.js";
 
 // The home page's links, from config.js.
 for (const link of document.querySelectorAll("a[data-config]")) link.href = config[link.dataset.config];
@@ -7,6 +6,8 @@ for (const link of document.querySelectorAll("a[data-config]")) link.href = conf
 // The next events from the Luma calendar. If they can't be had, the section stays hidden: the link to Luma
 // is always on the page.
 async function showEvents() {
+  // Loaded here, not imported above, so that if it fails the links above still work.
+  const { when } = await import("./events.js");
   const response = await fetch("/api/events");
   if (!response.ok) return;
   const { events } = await response.json();
