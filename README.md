@@ -2,7 +2,9 @@
 
 PauseAI Nederland's site: a home page, and a page where anyone can write to members of the Tweede Kamer, asking for a pause on the most powerful AI.
 
-It's plain HTML, CSS and JavaScript: no build step, no server, no cookies, no analytics, and no requests to any other site. The letter opens in the writer's own email app (a `mailto:` link), copied to PauseAI Nederland, so the site never sees or keeps anything about them.
+It's plain HTML, CSS and JavaScript on Netlify: no build step, no cookies, no analytics, and visitors' browsers make no requests to any other site. The letter opens in the writer's own email app (a `mailto:` link), copied to PauseAI Nederland, so the site never sees or keeps anything about them.
+
+The one piece that runs on a server is a Netlify Function, `/api/events`, which fetches PauseAI Nederland's upcoming events from Luma for the home page (see below).
 
 ## What's where
 
@@ -12,7 +14,14 @@ It's plain HTML, CSS and JavaScript: no build step, no server, no cookies, no an
 - `assets/copy.js`: the words that change as someone writes (the letter, its subject, the greeting). The rest of the words are in the pages' HTML. All of them are drafts for PauseAI Nederland to check.
 - `assets/letter.js`: the logic, with no page in it: who gets the letter, the greeting, and the `mailto:` link.
 - `data/members.json`: the Tweede Kamer's members. `SOURCES.md` says where they come from.
-- `_headers`: security headers for Cloudflare Pages.
+- `assets/events.js`: trims Luma's events and writes their dates in Dutch, for the function and the home page.
+- `netlify/functions/events.mjs`: the `/api/events` function.
+- `assets/fonts/`, `favicon.png`: PauseAI's fonts (with their licences) and icon, served from this site.
+- `_headers`: security headers (Netlify), including a strict Content-Security-Policy: everything from this site only.
+
+## The events on the home page
+
+`/api/events` asks Luma's public calendar endpoint (`api.lu.ma/calendar/get-items`, no key; pauseai.info uses it too) for the calendar's upcoming events, and returns the next five as `{ name, start, end, city, url }`. Netlify's CDN keeps the answer 15 minutes. The calendar's id is in the function. If Luma fails, the home page leaves the events out and still links to the Luma calendar.
 
 ## How the letter works
 
@@ -29,7 +38,7 @@ Any static file server, from this folder:
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000. Opening `index.html` as a file doesn't work, as the page fetches `data/members.json`.
+Then open http://localhost:8000. Opening `index.html` as a file doesn't work, as the page fetches `data/members.json`. A plain file server doesn't run the events function, so the home page shows no events; `netlify dev` runs it.
 
 The tests (Node 20 or later):
 
