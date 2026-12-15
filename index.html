@@ -8,6 +8,17 @@
   <meta name="description" content="We vragen om een internationale pauze op de ontwikkeling van de krachtigste AI, tot wij weten hoe het veilig kan.">
   <link rel="icon" type="image/png" href="/favicon.png">
   <meta name="theme-color" content="#ff9416">
+  <!-- The preview WhatsApp, Instagram and others show when the link is shared. -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pauseai.nl/">
+  <meta property="og:title" content="PauseAI Nederland">
+  <meta property="og:description" content="We vragen om een internationale pauze op de ontwikkeling van de krachtigste AI, tot wij weten hoe het veilig kan.">
+  <meta property="og:image" content="https://pauseai.nl/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Demonstranten van PauseAI op de Dam met borden als 'Pause before there's cause'.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="/assets/hero.jpg" as="image">
   <link rel="preload" href="/assets/fonts/saira-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/roboto-slab-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
@@ -29,17 +40,21 @@
     </div>
   </header>
   <main id="main" class="home">
-    <!-- For a protest photo behind this, see .hero.has-photo in assets/style.css. -->
-    <section class="hero">
+    <!-- The photo behind this is assets/hero.jpg; see .hero.has-photo in assets/style.css. -->
+    <section class="hero has-photo">
       <div class="wrap">
         <h1>PauseAI <em>Nederland</em></h1>
         <p class="lede">We vragen om een internationale pauze op de ontwikkeling van de krachtigste AI, tot wij weten hoe het veilig kan.</p>
       </div>
     </section>
     <section class="cta">
-      <div class="wrap">
-        <p>Schrijf een Kamerlid en vraag om een pauze op de gevaarlijkste AI. Het kost maar een paar minuten.</p>
-        <a class="button big" href="/brief/">Schrijf de Tweede Kamer</a>
+      <div class="wrap cta-grid">
+        <div>
+          <p>Schrijf een Kamerlid en vraag om een pauze op de gevaarlijkste AI. Het kost maar een paar minuten.</p>
+          <a class="button big" href="/brief/">Schrijf de Tweede Kamer</a>
+        </div>
+        <img class="cta-photo" src="/assets/photos/schrijf.jpg" width="800" height="900" loading="lazy" decoding="async"
+             alt="Een demonstrant met een zelfgemaakt bord: 'Veilige AI: beter een haardvuur dan een uitslaande brand'.">
       </div>
     </section>
     <!-- The next events on the Luma calendar, from /api/events (netlify/functions/events.mjs). Hidden
@@ -49,6 +64,23 @@
         <h2 id="events-title">Onze acties en bijeenkomsten</h2>
         <ul class="event-list" id="event-list"></ul>
         <p class="muted" id="no-events" hidden>Geen geplande acties</p>
+      </div>
+    </section>
+    <!-- Photos from the action on the Dam, 13 December 2026. -->
+    <section class="photos" aria-labelledby="photos-title">
+      <div class="wrap">
+        <h2 id="photos-title">Op de Dam, 13 december</h2>
+        <img class="photo-wide" src="/assets/photos/actie.jpg" width="1200" height="800" loading="lazy" decoding="async"
+             alt="Een kring demonstranten met PauseAI-borden rond een spreker op de Dam in Amsterdam.">
+        <div class="photo-grid">
+          <img src="/assets/photos/spreker.jpg" width="900" height="600" loading="lazy" decoding="async"
+               alt="Een spreker met een microfoon voor de kerstboom op de Dam.">
+          <img src="/assets/photos/borden.jpg" width="900" height="1350" loading="lazy" decoding="async"
+               alt="Demonstranten met de borden 'If you can't steer, don't race' en 'AI race, no safety plan'.">
+          <img src="/assets/photos/mars.jpg" width="900" height="600" loading="lazy" decoding="async"
+               alt="Een stoet demonstranten met borden langs het Koninklijk Paleis.">
+        </div>
+        <p class="credit">Foto's: TwenZoe</p>
       </div>
     </section>
     <div class="wrap">

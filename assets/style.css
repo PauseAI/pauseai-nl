@@ -166,6 +166,16 @@ a:hover { color: var(--text); }
 
 .cta { background: var(--bg-warm); padding-block: 28px 32px; border-bottom: 1px solid var(--line); }
 .cta p { font-size: 1.1rem; margin-bottom: 20px; }
+.cta-grid { display: grid; gap: 24px; align-items: center; }
+.cta-photo { width: 100%; max-height: 22rem; object-fit: cover; object-position: center 30%; border-radius: var(--radius); }
+
+/* Photos from an action: one wide, then a row of three (stacked on a phone). */
+.photos { padding-top: 32px; }
+.photos h2 { margin-bottom: 16px; }
+.photos img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.photo-grid { display: grid; gap: 12px; margin-top: 12px; }
+.photo-grid img { aspect-ratio: 3 / 2; object-fit: cover; }
+.credit { color: var(--text-2); font-size: 0.85rem; margin: 8px 0 0; }
 
 .links { list-style: none; padding: 0; margin: 32px 0 48px; display: grid; gap: 12px; }
 .links a {
@@ -386,6 +396,9 @@ footer { background: var(--dark); color: #d6d3d1; font-size: 0.9rem; padding-blo
   .bar { padding-block: 18px; }
   .hero { padding-block: 80px 64px; }
   .cta { padding-block: 36px 40px; }
+  .cta-grid { grid-template-columns: 3fr 2fr; }
+  .cta-photo { max-height: 20rem; }
+  .photo-grid { grid-template-columns: repeat(3, 1fr); }
   .button.big { width: auto; min-width: 22rem; }
   .step { padding: 28px 32px 32px; }
   .step .button.big { width: 100%; }
