@@ -2,13 +2,15 @@
 
 PauseAI Nederland's site: a home page, and a page where anyone can write to members of the Tweede Kamer, asking for a pause on the most powerful AI.
 
-It's plain HTML, CSS and JavaScript on Netlify: no build step, no cookies, no analytics, and visitors' browsers make no requests to any other site. The letter opens in the writer's own email app (a `mailto:` link), copied to PauseAI Nederland, so the site never sees or keeps anything about them.
+It's plain HTML, CSS and JavaScript on Netlify: no build step, no cookies, no analytics, and visitors' browsers make no requests to any other site, apart from the join page, which shows pauseai.info's join form in a frame. The letter opens in the writer's own email app (a `mailto:` link), copied to PauseAI Nederland, so the site never sees or keeps anything about them.
 
 The one piece that runs on a server is a Netlify Function, `/api/events`, which fetches PauseAI Nederland's upcoming events from Luma for the home page (see below).
 
 ## What's where
 
 - `index.html`: the home page.
+- `doe-mee/index.html`: the join page, with pauseai.info's join form in a frame (`assets/join-page.js` sizes it; its address is `joinForm` in `config.js`). The form is in English: it has no Dutch yet.
+- `doneer/index.html`: the donate page: pauseai.info's Stripe links, tagged `client_reference_id=pauseai-nl`, and the bank details. Gifts go to Stichting PauseAI.
 - `brief/index.html`: the letter page. `assets/letter-page.js` runs it.
 - `assets/config.js`: **the settings**, such as the address every letter is copied to, the links to Luma and Instagram, and the committee the letters go to.
 - `assets/copy.js`: the words that change as someone writes (the letter, its subject, the greeting). The rest of the words are in the pages' HTML. All of them are drafts for PauseAI Nederland to check.
