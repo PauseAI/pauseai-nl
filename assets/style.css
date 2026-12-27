@@ -150,14 +150,18 @@ a:hover { color: var(--text); }
 /* A protest photo behind the hero: put it at assets/hero.jpg and add "has-photo" to the hero's class in
    index.html. Without the class the hero stays plain dark, and no request is made for a missing photo.
    The scrim keeps the white text readable whatever the photo. */
+/* The photo is 3:2 with the flag reaching nearly to its top and the man waving it on the right, so the hero
+   is as tall as the photo would be at the screen's width (66.67vw), up to 90% of the screen's height. On a
+   phone, where only half the photo's width fits, 60% across keeps the flag's end and the man in view. The
+   scrim only darkens the bottom, where the text is, leaving the flag bright. */
 .hero.has-photo {
   display: flex;
   align-items: flex-end;
-  min-height: min(70vh, 34rem);
+  min-height: clamp(36rem, 66.67vw, 90vh);
   padding-top: 120px;
   background:
-    linear-gradient(to bottom, rgb(0 0 0 / 0.15) 0%, rgb(0 0 0 / 0.45) 45%, rgb(0 0 0 / 0.8) 100%),
-    url("/assets/hero.jpg") center 35% / cover no-repeat,
+    linear-gradient(to bottom, rgb(0 0 0 / 0) 35%, rgb(0 0 0 / 0.35) 60%, rgb(0 0 0 / 0.8) 100%),
+    url("/assets/hero.jpg") 60% 25% / cover no-repeat,
     var(--dark);
 }
 .hero.has-photo .wrap { text-shadow: 0 2px 12px rgb(0 0 0 / 0.5); }
@@ -167,6 +171,8 @@ a:hover { color: var(--text); }
 .cta { background: var(--bg-warm); padding-block: 28px 32px; border-bottom: 1px solid var(--line); }
 .cta p { font-size: 1.1rem; margin-bottom: 20px; }
 .cta-grid { display: grid; gap: 24px; align-items: center; }
+.join-cta { padding-top: 16px; }
+.join-cta .buttons { margin-block: 0; }
 .cta-photo { width: 100%; max-height: 22rem; object-fit: cover; object-position: center 30%; border-radius: var(--radius); }
 
 /* Photos from an action: one wide, then a row of three (stacked on a phone). */
@@ -384,6 +390,21 @@ textarea { min-height: 22rem; resize: vertical; line-height: 1.55; }
 .error:empty { margin: 0; }
 #long { margin-top: 20px; }
 .button.send { padding-inline: 12px; font-size: 1.1rem; letter-spacing: 0.03em; }
+
+/* ---------- Join and donate pages ---------- */
+.page { width: min(var(--width), 100% - 1.5rem); margin-inline: auto; padding-block: 32px 16px; }
+.page h1 { font-size: clamp(2rem, 8.5vw, 3rem); }
+/* pauseai.info's join form. join-page.js sets its height from the form's own messages; until then it has
+   room for the first step. */
+.embed { display: block; width: 100%; height: 900px; border: 0; margin: 0 0 24px; }
+.amounts { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.amounts .button { width: 100%; padding-inline: 4px; font-size: 1.2rem; letter-spacing: 0.02em; }
+.amounts .other { grid-column: 1 / -1; }
+h3.small { font-size: 1.3rem; margin-top: 4px; }
+.bank { margin: 8px 0 0; }
+.bank dd { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.step .links { margin: 20px 0 0; }
+.faq { padding: 8px 4px 0; }
 
 /* ---------- Footer ---------- */
 footer { background: var(--dark); color: #d6d3d1; font-size: 0.9rem; padding-block: 24px 32px; margin-top: 24px; }
